@@ -34,3 +34,41 @@ button {
   border-radius: 5px;
   cursor: pointer;
 }
+
+.results {
+  border: 1px solid #ddd;
+  margin: 20px auto;
+  padding: 15px;
+  border-radius: 5px;
+}
+
+.results p {
+  font-weight: bold;
+  font-size: large;
+}
+
+.results span {
+  color: orangered;
+  font-weight: 500;
+  margin-left: 10px;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.results ul {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0;
+}
+
+.results ul li {
+  margin-bottom: 10px;
+}
+
+li[data-correct="true"] {
+  color: green;
+}
+
+li[data-correct="false"] {
+  color: red;
+}
