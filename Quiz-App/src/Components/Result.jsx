@@ -1,8 +1,6 @@
 export default function Result({ answers, question, onReset }) {
   const correctAnswer = answers.filter((answer) => answer).length;
 
-  console.log(answers);
-
   return (
     <div className="results">
       <h2>Results</h2>
@@ -12,11 +10,23 @@ export default function Result({ answers, question, onReset }) {
       </p>
 
       <ul>
-        {question.map((question, index) => (
-          <li key={index} data-correct={answers[index]}>
-            Q{index + 1}. {question.question}
-          </li>
-        ))}
+        {question.map((question, index) => {
+          const correctOption = question.answers.find(
+            (answer) => answer.isCorrect
+          );
+          console.log(correctOption);
+
+          return (
+            <li key={index} data-correct={answers[index]}>
+              Q{index + 1}. {question.question}
+              {!answers[index] && (
+                <p className="correct-answer">
+                  Correct Answer: {correctOption.text}
+                </p>
+              )}
+            </li>
+          );
+        })}
       </ul>
     </div>
   );

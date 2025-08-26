@@ -72,3 +72,9 @@ li[data-correct="true"] {
 li[data-correct="false"] {
   color: red;
 }
+
+.correct-answer {
+  color: black;
+  margin: 8px 0;
+  font-weight: 200;
+}
